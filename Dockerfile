@@ -4,7 +4,7 @@ FROM php:8.5-apache-trixie
 ENV CI_ENV=docker
 
 # prepare the php install helper
-COPY --from=ghcr.io/mlocati/php-extension-installer /usr/bin/install-php-extensions /usr/local/bin/
+ADD --chmod=0755 https://github.com/mlocati/install-php-extensions/releases/latest/download/install-php-extensions /usr/local/bin/
 
 # system packages
 RUN apt-get update \
